@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayjeren - Daily Wellness Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #FFF9FA;
+        }
+        .cursive {
+            font-family: 'Playfair Display', cursive;
+        }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .motivation-bg {
+            background-image: url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .task-item:hover .task-actions {
+            opacity: 1;
+        }
+        .calendar-day:hover {
+            transform: scale(1.05);
+        }
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+    <!-- Header -->
+    <header class="bg-pink-100 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="cursive text-3xl text-pink-500 font-bold">Ayjeren</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-pink-600 hover:text-pink-800 font-medium">Home</a>
+                <a href="#motivation" class="text-pink-600 hover:text-pink-800 font-medium">Motivation</a>
+                <a href="#planner" class="text-pink-600 hover:text-pink-800 font-medium">Daily Planner</a>
+                <a href="#calendar" class="text-pink-600 hover:text-pink-800 font-medium">Calendar</a>
+                <a href="#reminders" class="text-pink-600 hover:text-pink-800 font-medium">Reminders</a>
+                <a href="#about" class="text-pink-600 hover:text-pink-800 font-medium">About</a>
+            </nav>
+            <button class="md:hidden text-pink-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg bg-pink-50 text-white py-20 md:py-32 relative">
+        <div class="absolute inset-0 bg-pink-500 opacity-50"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="cursive text-4xl md:text-6xl font-bold mb-6">Shine Every Day, Ayjeren!</h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Your personalized daily wellness companion for a healthier, happier lifestyle</p>
+            <button id="startDayBtn" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                Start Your Day Right
+            </button>
+        </div>
+    </section>
+
+    <!-- Motivation Section -->
+    <section id="motivation" class="motivation-bg py-16 bg-pink-50 relative">
+        <div class="absolute inset-0 bg-pink-100 opacity-80"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="cursive text-3xl text-center text-pink-700 font-bold mb-12">Daily Motivation</h2>
+            <div class="bg-white bg-opacity-90 rounded-xl p-8 max-w-4xl mx-auto shadow-lg">
+                <div id="quoteContainer" class="text-center">
+                    <p id="dailyQuote" class="text-xl md:text-2xl italic text-pink-700 mb-4">"You are capable of amazing things. Believe in yourself and take the first step."</p>
+                    <p id="quoteAuthor" class="text-pink-600">- Unknown</p>
+                </div>
+                <div class="flex justify-center mt-8">
+                    <button id="newQuoteBtn" class="bg-pink-500 hover:bg-pink-600 text-white font-medium py-2 px-6 rounded-full transition duration-300">
+                        New Inspiration
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Planner Section -->
+    <section id="planner" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="cursive text-3xl text-center text-pink-700 font-bold mb-12">Daily Planner</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Task Input -->
+                <div class="bg-pink-50 rounded-xl p-6 shadow-md">
+                    <h3 class="text-xl font-semibold text-pink-700 mb-4">Add New Task</h3>
+                    <div class="flex mb-6">
+                        <input type="text" id="taskInput" placeholder="What do you want to accomplish today?" class="flex-grow px-4 py-2 rounded-l-lg border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        <button id="addTaskBtn" class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-r-lg transition duration-300">
+                            Add
+                        </button>
+                    </div>
+                    
+                    <!-- Plan Generator -->
+                    <div class="mt-8">
+                        <h3 class="text-xl font-semibold text-pink-700 mb-4">Daily Plan Generator</h3>
+                        <p class="text-gray-600 mb-4">Let us create a healthy daily routine for you!</p>
+                        <button id="generatePlanBtn" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-medium py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
+                            Generate My Daily Plan
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Task List -->
+                <div class="bg-pink-50 rounded-xl p-6 shadow-md">
+                    <h3 class="text-xl font-semibold text-pink-700 mb-4">Today's Tasks</h3>
+                    <div id="taskList" class="space-y-3">
+                        <!-- Tasks will be added here dynamically -->
+                        <p id="noTasksMessage" class="text-gray-500 italic">No tasks yet. Add some to get started!</p>
+                    </div>
+                    
+                    <!-- Progress -->
+                    <div class="mt-8 pt-4 border-t border-pink-200">
+                        <h4 class="text-lg font-medium text-pink-700 mb-2">Today's Progress</h4>
+                        <div class="w-full bg-pink-200 rounded-full h-4">
+                            <div id="progressBar" class="bg-pink-500 h-4 rounded-full" style="width: 0%"></div>
+                        </div>
+                        <p id="progressText" class="text-right text-sm text-pink-600 mt-1">0% Complete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section id="calendar" class="py-16 bg-pink-50">
+        <div class="container mx-auto px-4">
+            <h2 class="cursive text-3xl text-center text-pink-700 font-bold mb-12">Wellness Calendar</h2>
+            
+            <div class="bg-white rounded-xl p-6 shadow-md max-w-4xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <button id="prevMonth" class="text-pink-600 hover:text-pink-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <h3 id="currentMonthYear" class="text-xl font-semibold text-pink-700">July 2023</h3>
+                    <button id="nextMonth" class="text-pink-600 hover:text-pink-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-2 mb-2">
+                    <div class="text-center font-medium text-pink-600">Sun</div>
+                    <div class="text-center font-medium text-pink-600">Mon</div>
+                    <div class="text-center font-medium text-pink-600">Tue</div>
+                    <div class="text-center font-medium text-pink-600">Wed</div>
+                    <div class="text-center font-medium text-pink-600">Thu</div>
+                    <div class="text-center font-medium text-pink-600">Fri</div>
+                    <div class="text-center font-medium text-pink-600">Sat</div>
+                </div>
+                
+                <div id="calendarDays" class="grid grid-cols-7 gap-2">
+                    <!-- Calendar days will be generated here -->
+                </div>
+                
+                <div id="dayTasksModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div class="bg-white rounded-lg p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 id="modalDayTitle" class="text-xl font-semibold text-pink-700">Tasks for July 15</h3>
+                            <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="modalTaskList" class="space-y-2">
+                            <!-- Tasks for selected day will appear here -->
+                        </div>
+                        <div class="mt-4">
+                            <input type="text" id="modalTaskInput" placeholder="Add task for this day" class="w-full px-3 py-2 border border-pink-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                            <button id="addModalTaskBtn" class="mt-2 bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                                Add Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reminders Section -->
+    <section id="reminders" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="cursive text-3xl text-center text-pink-700 font-bold mb-12">Wellness Reminders</h2>
+            
+            <div class="bg-pink-50 rounded-xl p-6 shadow-md max-w-2xl mx-auto">
+                <h3 class="text-xl font-semibold text-pink-700 mb-4">Set Daily Reminders</h3>
+                <p class="text-gray-600 mb-6">Get gentle nudges throughout the day to stay on track with your wellness goals.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-pink-200">
+                        <div>
+                            <h4 class="font-medium text-pink-700">Drink Water</h4>
+                            <p class="text-sm text-gray-500">Every 2 hours from 8AM to 8PM</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-pink-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-500"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-pink-200">
+                        <div>
+                            <h4 class="font-medium text-pink-700">Take a Break</h4>
+                            <p class="text-sm text-gray-500">Every 1 hour from 9AM to 5PM</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-pink-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-500"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-white rounded-lg border border-pink-200">
+                        <div>
+                            <h4 class="font-medium text-pink-700">Evening Wind Down</h4>
+                            <p class="text-sm text-gray-500">At 8:30PM daily</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer">
+                            <div class="w-11 h-6 bg-pink-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-pink-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pink-500"></div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="mt-8">
+                    <h4 class="text-lg font-medium text-pink-700 mb-2">Add Custom Reminder</h4>
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <input type="text" placeholder="Reminder text" class="flex-grow px-4 py-2 rounded-lg border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        <select class="px-4 py-2 rounded-lg border border-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                            <option>Daily</option>
+                            <option>Weekly</option>
+                            <option>Specific Time</option>
+                        </select>
+                        <button class="bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                            Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-pink-50">
+        <div class="container mx-auto px-4">
+            <h2 class="cursive text-3xl text-center text-pink-700 font-bold mb-12">About Ayjeren</h2>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-xl p-8 shadow-md">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/3">
+                        <div class="bg-pink-200 rounded-full w-40 h-40 mx-auto flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-pink-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="md:w-2/3">
+                        <h3 class="text-2xl font-semibold text-pink-700 mb-4">Your Daily Wellness Companion</h3>
+                        <p class="text-gray-600 mb-4">
+                            Ayjeren is designed to help you cultivate healthy habits, stay motivated, and create a balanced daily routine that nurtures both your body and mind.
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            With personalized daily plans, motivational quotes, and gentle reminders, we're here to support you in becoming the best version of yourself—one day at a time.
+                        </p>
+                        <p class="text-gray-600">
+                            Remember: Small daily improvements lead to stunning results. You've got this!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h2 class="cursive text-2xl font-bold">Ayjeren</h2>
+                    <p class="text-pink-200 mt-1">Daily Wellness Planner</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-pink-200 hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-pink-200 hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-pink-200 hover:text-white transition duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-pink-300 text-sm">
+                <p>© 2025 Ayjeren Wellness Planner. All rights reserved.</p>
+                <p class="mt-2">Designed with love to help you shine every day.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Motivational Quotes
+        const quotes = [
+            {text: "You are capable of amazing things. Believe in yourself and take the first step.", author: "Unknown"},
+            {text: "Small daily improvements are the key to staggering long-term results.", author: "Robin Sharma"},
+            {text: "Self-care is how you take your power back.", author: "Lalah Delia"},
+            {text: "Every day is a new opportunity to change your life.", author: "Unknown"},
+            {text: "You don't have to be perfect to be amazing.", author: "Unknown"},
+            {text: "Progress, not perfection.", author: "Unknown"},
+            {text: "The secret of getting ahead is getting started.", author: "Mark Twain"},
+            {text: "You owe yourself the love that you so freely give to other people.", author: "Unknown"}
+        ];
+
+        // Daily Plan Templates
+        const morningRoutines = [
+            "Drink a glass of water",
+            "Stretch for 10 minutes",
+            "Meditate for 5 minutes",
+            "Write 3 things you're grateful for",
+            "Do 10 minutes of yoga"
+        ];
+
+        const workouts = [
+            "30-minute brisk walk",
+            "20-minute HIIT workout",
+            "45-minute yoga session",
+            "30-minute dance workout",
+            "15-minute core workout + 15-minute stretching"
+        ];
+
+        const mealIdeas = [
+            "Oatmeal with berries and nuts",
+            "Avocado toast with poached eggs",
+            "Greek yogurt with granola and honey",
+            "Quinoa bowl with roasted veggies",
+            "Grilled chicken salad with olive oil dressing"
+        ];
+
+        const selfCareActivities = [
+            "Read 10 pages of a book",
+            "Take a skincare break",
+            "Write in your journal",
+            "Listen to your favorite music",
+            "Do a digital detox for 1 hour"
+        ];
+
+        const eveningRoutines = [
+            "Reflect on 3 good things from your day",
+            "Prepare for tomorrow",
+            "Do a 5-minute breathing exercise",
+            "Apply face mask and relax",
+            "Write down tomorrow's priorities"
+        ];
+
+        // DOM Elements
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+        const dailyQuote = document.getElementById('dailyQuote');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskList = document.getElementById('taskList');
+        const noTasksMessage = document.getElementById('noTasksMessage');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const generatePlanBtn = document.getElementById('generatePlanBtn');
+        const startDayBtn = document.getElementById('startDayBtn');
+        const currentMonthYear = document.getElementById('currentMonthYear');
+        const calendarDays = document.getElementById('calendarDays');
+        const prevMonthBtn = document.getElementById('prevMonth');
+        const nextMonthBtn = document.getElementById('nextMonth');
+        const dayTasksModal = document.getElementById('dayTasksModal');
+        const modalDayTitle = document.getElementById('modalDayTitle');
+        const modalTaskList = document.getElementById('modalTaskList');
+        const modalTaskInput = document.getElementById('modalTaskInput');
+        const addModalTaskBtn = document.getElementById('addModalTaskBtn');
+        const closeModal = document.getElementById('closeModal');
+
+        // Current Date
+        let currentDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load tasks from localStorage
+            loadTasks();
+            
+            // Display current month calendar
+            displayCalendar(currentMonth, currentYear);
+            
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // New quote button
+            newQuoteBtn.addEventListener('click', displayRandomQuote);
+            
+            // Add task button
+            addTaskBtn.addEventListener('click', addTask);
+            taskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTask();
+            });
+            
+            // Generate daily plan
+            generatePlanBtn.addEventListener('click', generateDailyPlan);
+            
+            // Start day button
+            startDayBtn.addEventListener('click', function() {
+                generateDailyPlan();
+                scrollToSection('planner');
+            });
+            
+            // Calendar navigation
+            prevMonthBtn.addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                displayCalendar(currentMonth, currentYear);
+            });
+            
+            nextMonthBtn.addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                displayCalendar(currentMonth, currentYear);
+            });
+            
+            // Modal controls
+            closeModal.addEventListener('click', function() {
+                dayTasksModal.classList.add('hidden');
+            });
+            
+            addModalTaskBtn.addEventListener('click', addModalTask);
+            modalTaskInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addModalTask();
+            });
+        }
+
+        function displayRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            dailyQuote.textContent = `"${quotes[randomIndex].text}"`;
+            quoteAuthor.textContent = `- ${quotes[randomIndex].author}`;
+            
+            // Add fade-in animation
+            const quoteContainer = document.getElementById('quoteContainer');
+            quoteContainer.classList.add('fade-in');
+            setTimeout(() => quoteContainer.classList.remove('fade-in'), 500);
+        }
+
+        function addTask() {
+            const taskText = taskInput.value.trim();
+            if (taskText === '') return;
+            
+            // Create task object
+            const task = {
+                id: Date.now(),
+                text: taskText,
+                completed: false,
+                date: new Date().toISOString().split('T')[0] // YYYY-MM-DD
+            };
+            
+            // Add to task list
+            addTaskToDOM(task);
+            
+            // Save to localStorage
+            saveTask(task);
+            
+            // Clear input
+            taskInput.value = '';
+            
+            // Update progress
+            updateProgress();
+        }
+
+        function addTaskToDOM(task) {
+            noTasksMessage.style.display = 'none';
+            
+            const taskItem = document.createElement('div');
+            taskItem.className = 'flex items-center justify-between bg-white p-3 rounded-lg border border-pink-200 task-item';
+            taskItem.dataset.id = task.id;
+            
+            taskItem.innerHTML = `
+                <div class="flex items-center">
+                    <input type="checkbox" ${task.completed ? 'checked' : ''} class="mr-3 h-5 w-5 text-pink-500 rounded focus:ring-pink-400 task-checkbox">
+                    <span class="${task.completed ? 'completed' : ''}">${task.text}</span>
+                </div>
+                <div class="task-actions opacity-0 transition-opacity duration-200">
+                    <button class="text-pink-500 hover:text-pink-700 delete-task">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            taskList.appendChild(taskItem);
+            
+            // Add event listeners for the new task
+            const checkbox = taskItem.querySelector('.task-checkbox');
+            checkbox.addEventListener('change', function() {
+                toggleTaskComplete(task.id, this.checked);
+            });
+            
+            const deleteBtn = taskItem.querySelector('.delete-task');
+            deleteBtn.addEventListener('click', function() {
+                deleteTask(task.id);
+            });
+        }
+
+        function saveTask(task) {
+            let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks.push(task);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Filter tasks for today
+            const todayTasks = tasks.filter(task => task.date === today);
+            
+            if (todayTasks.length === 0) {
+                noTasksMessage.style.display = 'block';
+            } else {
+                noTasksMessage.style.display = 'none';
+                todayTasks.forEach(task => addTaskToDOM(task));
+            }
+            
+            updateProgress();
+        }
+
+        function toggleTaskComplete(id, completed) {
+            let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const taskIndex = tasks.findIndex(task => task.id == id);
+            
+            if (taskIndex !== -1) {
+                tasks[taskIndex].completed = completed;
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+                
+                // Update the task text style
+                const taskElement = document.querySelector(`.task-item[data-id="${id}"] span`);
+                if (completed) {
+                    taskElement.classList.add('completed');
+                } else {
+                    taskElement.classList.remove('completed');
+                }
+                
+                updateProgress();
+            }
+        }
+
+        function deleteTask(id) {
+            let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks = tasks.filter(task => task.id != id);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            
+            // Remove from DOM
+            const taskElement = document.querySelector(`.task-item[data-id="${id}"]`);
+            if (taskElement) {
+                taskElement.remove();
+            }
+            
+            // Show "no tasks" message if empty
+            if (taskList.children.length === 1) { // Only the noTasksMessage remains
+                noTasksMessage.style.display = 'block';
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const tasks = document.querySelectorAll('.task-item');
+            if (tasks.length === 0) {
+                progressBar.style.width = '0%';
+                progressText.textContent = '0% Complete';
+                return;
+            }
+            
+            const completedTasks = document.querySelectorAll('.task-checkbox:checked').length;
+            const progressPercentage = Math.round((completedTasks / tasks.length) * 100);
+            
+            progressBar.style.width = `${progressPercentage}%`;
+            progressText.textContent = `${progressPercentage}% Complete`;
+        }
+
+        function generateDailyPlan() {
+            // Clear existing tasks (optional)
+            // taskList.innerHTML = '';
+            
+            // Generate random elements from each category
+            const morningRoutine = morningRoutines[Math.floor(Math.random() * morningRoutines.length)];
+            const workout = workouts[Math.floor(Math.random() * workouts.length)];
+            const meal1 = mealIdeas[Math.floor(Math.random() * mealIdeas.length)];
+            const meal2 = mealIdeas[Math.floor(Math.random() * mealIdeas.length)];
+            const snack = mealIdeas[Math.floor(Math.random() * mealIdeas.length)];
+            const selfCare = selfCareActivities[Math.floor(Math.random() * selfCareActivities.length)];
+            const eveningRoutine = eveningRoutines[Math.floor(Math.random() * eveningRoutines.length)];
+            
+            // Create tasks for the daily plan
+            const dailyPlan = [
+                {text: `🌞 Morning: ${morningRoutine}`, category: 'morning'},
+                {text: `🏋️‍♀️ Workout: ${workout}`, category: 'workout'},
+                {text: `🍳 Breakfast: ${meal1}`, category: 'meal'},
+                {text: `🥗 Lunch: ${meal2}`, category: 'meal'},
+                {text: `🍎 Snack: ${snack}`, category: 'meal'},
+                {text: `💖 Self-care: ${selfCare}`, category: 'selfcare'},
+                {text: `🌙 Evening: ${eveningRoutine}`, category: 'evening'}
+            ];
+            
+            // Add to task list and save
+            dailyPlan.forEach(task => {
+                const taskObj = {
+                    id: Date.now() + Math.floor(Math.random() * 1000),
+                    text: task.text,
+                    completed: false,
+                    date: new Date().toISOString().split('T')[0],
+                    category: task.category
+                };
+                
+                addTaskToDOM(taskObj);
+                saveTask(taskObj);
+            });
+            
+            // Show success message
+            alert('Your daily plan has been generated! Check your task list.');
+            
+            // Update progress
+            updateProgress();
+        }
+
+        function displayCalendar(month, year) {
+            // Set month and year in header
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            currentMonthYear.textContent = `${monthNames[month]} ${year}`;
+            
+            // Clear previous calendar days
+            calendarDays.innerHTML = '';
+            
+            // Get first day of month and total days in month
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Get tasks from localStorage
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            
+            // Create day cells
+            let date = 1;
+            for (let i = 0; i < 6; i++) {
+                // Create week row
+                for (let j = 0; j < 7; j++) {
+                    if (i === 0 && j < firstDay) {
+                        // Empty cells before first day of month
+                        const dayElement = document.createElement('div');
+                        dayElement.className = 'h-12';
+                        calendarDays.appendChild(dayElement);
+                    } else if (date > daysInMonth) {
+                        // Empty cells after last day of month
+                        const dayElement = document.createElement('div');
+                        dayElement.className = 'h-12';
+                        calendarDays.appendChild(dayElement);
+                    } else {
+                        // Day cell with date
+                        const dayElement = document.createElement('div');
+                        dayElement.className = 'h-12 flex flex-col items-center justify-start calendar-day transition duration-200 cursor-pointer';
+                        
+                        // Format date for comparison (YYYY-MM-DD)
+                        const formattedDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+                        
+                        // Count tasks for this day
+                        const dayTasks = tasks.filter(task => task.date === formattedDate);
+                        const completedTasks = dayTasks.filter(task => task.completed).length;
+                        
+                        dayElement.innerHTML = `
+                            <span class="text-sm font-medium">${date}</span>
+                            ${dayTasks.length > 0 ? `
+                                <div class="flex space-x-1 mt-1">
+                                    <div class="h-1 w-1 rounded-full ${completedTasks > 0 ? 'bg-green-400' : 'bg-pink-400'}"></div>
+                                    <div class="h-1 w-1 rounded-full ${dayTasks.length > 1 ? (completedTasks > 1 ? 'bg-green-400' : 'bg-pink-400') : 'bg-transparent'}"></div>
+                                    <div class="h-1 w-1 rounded-full ${dayTasks.length > 2 ? (completedTasks > 2 ? 'bg-green-400' : 'bg-pink-400') : 'bg-transparent'}"></div>
+                                </div>
+                            ` : ''}
+                        `;
+                        
+                        // Highlight today
+                        const today = new Date();
+                        if (date === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                            dayElement.classList.add('bg-pink-100', 'rounded-full', 'w-8', 'h-8', 'items-center', 'justify-center');
+                            dayElement.querySelector('span').classList.add('font-bold', 'text-pink-700');
+                        }
+                        
+                        // Add click event to show tasks for this day
+                        dayElement.addEventListener('click', function() {
+                            showDayTasks(formattedDate, date, month, year);
+                        });
+                        
+                        calendarDays.appendChild(dayElement);
+                        date++;
+                    }
+                }
+            }
+        }
+
+        function showDayTasks(date, day, month, year) {
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            modalDayTitle.textContent = `Tasks for ${monthNames[month]} ${day}, ${year}`;
+            
+            // Get tasks for this day
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const dayTasks = tasks.filter(task => task.date === date);
+            
+            // Display tasks in modal
+            modalTaskList.innerHTML = '';
+            
+            if (dayTasks.length === 0) {
+                modalTaskList.innerHTML = '<p class="text-gray-500 italic">No tasks for this day.</p>';
+            } else {
+                dayTasks.forEach(task => {
+                    const taskItem = document.createElement('div');
+                    taskItem.className = 'flex items-center justify-between bg-pink-50 p-3 rounded-lg';
+                    taskItem.dataset.id = task.id;
+                    
+                    taskItem.innerHTML = `
+                        <div class="flex items-center">
+                            <input type="checkbox" ${task.completed ? 'checked' : ''} class="mr-3 h-5 w-5 text-pink-500 rounded focus:ring-pink-400 modal-task-checkbox">
+                            <span class="${task.completed ? 'completed' : ''}">${task.text}</span>
+                        </div>
+                        <button class="text-pink-500 hover:text-pink-700 delete-modal-task">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                    `;
+                    
+                    modalTaskList.appendChild(taskItem);
+                    
+                    // Add event listeners
+                    const checkbox = taskItem.querySelector('.modal-task-checkbox');
+                    checkbox.addEventListener('change', function() {
+                        toggleTaskComplete(task.id, this.checked);
+                        // Update the task display in the modal
+                        const textSpan = taskItem.querySelector('span');
+                        if (this.checked) {
+                            textSpan.classList.add('completed');
+                        } else {
+                            textSpan.classList.remove('completed');
+                        }
+                    });
+                    
+                    const deleteBtn = taskItem.querySelector('.delete-modal-task');
+                    deleteBtn.addEventListener('click', function() {
+                        deleteTask(task.id);
+                        taskItem.remove();
+                        
+                        // If no tasks left, show message
+                        if (modalTaskList.children.length === 0) {
+                            modalTaskList.innerHTML = '<p class="text-gray-500 italic">No tasks for this day.</p>';
+                        }
+                    });
+                });
+            }
+            
+            // Show modal
+            dayTasksModal.classList.remove('hidden');
+            
+            // Set the date as a data attribute for adding new tasks
+            modalTaskInput.dataset.date = date;
+        }
+
+        function addModalTask() {
+            const taskText = modalTaskInput.value.trim();
+            if (taskText === '') return;
+            
+            const date = modalTaskInput.dataset.date;
+            
+            // Create task object
+            const task = {
+                id: Date.now(),
+                text: taskText,
+                completed: false,
+                date: date
+            };
+            
+            // Add to modal task list
+            const taskItem = document.createElement('div');
+            taskItem.className = 'flex items-center justify-between bg-pink-50 p-3 rounded-lg';
+            taskItem.dataset.id = task.id;
+            
+            taskItem.innerHTML = `
+                <div class="flex items-center">
+                    <input type="checkbox" class="mr-3 h-5 w-5 text-pink-500 rounded focus:ring-pink-400 modal-task-checkbox">
+                    <span>${task.text}</span>
+                </div>
+                <button class="text-pink-500 hover:text-pink-700 delete-modal-task">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+            `;
+            
+            // Remove "no tasks" message if present
+            if (modalTaskList.firstChild && modalTaskList.firstChild.classList.contains('italic')) {
+                modalTaskList.innerHTML = '';
+            }
+            
+            modalTaskList.appendChild(taskItem);
+            
+            // Add event listeners
+            const checkbox = taskItem.querySelector('.modal-task-checkbox');
+            checkbox.addEventListener('change', function() {
+                toggleTaskComplete(task.id, this.checked);
+                const textSpan = taskItem.querySelector('span');
+                if (this.checked) {
+                    textSpan.classList.add('completed');
+                } else {
+                    textSpan.classList.remove('completed');
+                }
+            });
+            
+            const deleteBtn = taskItem.querySelector('.delete-modal-task');
+            deleteBtn.addEventListener('click', function() {
+                deleteTask(task.id);
+                taskItem.remove();
+                
+                // If no tasks left, show message
+                if (modalTaskList.children.length === 0) {
+                    modalTaskList.innerHTML = '<p class="text-gray-500 italic">No tasks for this day.</p>';
+                }
+            });
+            
+            // Save task
+            saveTask(task);
+            
+            // Clear input
+            modalTaskInput.value = '';
+            
+            // Update calendar display to show new task dot
+            displayCalendar(currentMonth, currentYear);
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Display a random quote on page load
+        displayRandomQuote();
+    </script>
+</body>
+</html>
